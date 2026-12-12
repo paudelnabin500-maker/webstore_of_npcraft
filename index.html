@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NPCraft Hosting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f7f2;--sf:#fff;--tx:#14201a;--mu:#55655c;--ac:#1f9d4d;--ac2:#14753a;--bd:#d6e0d8;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c120e;--sf:#141d17;--tx:#e8f2ea;--mu:#93a59a;--ac:#3ddc6e;--ac2:#2bb556;--bd:#25332a}}
+:root[data-theme="dark"]{--bg:#0c120e;--sf:#141d17;--tx:#e8f2ea;--mu:#93a59a;--ac:#3ddc6e;--ac2:#2bb556;--bd:#25332a}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;gap:12px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px}.logo b{color:var(--ac)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--ac)}
+.btn{background:var(--ac);color:#06130a;border:0;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:15px;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--ac2)}.btn.o{background:none;color:var(--tx);border:1px solid var(--bd)}
+section{padding:64px 5vw;max-width:1150px;margin:auto}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;margin:0 0 16px}h1 span{color:var(--ac)}
+h2{font-size:30px;margin:0 0 8px}.sub{color:var(--mu);margin:0 0 30px}
+.hero{text-align:center;padding-top:80px}.hero p{max-width:620px;margin:0 auto 26px;color:var(--mu);font-size:18px}
+.stats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.stats div{font-size:26px;font-weight:800;color:var(--ac)}.stats small{display:block;font-size:13px;color:var(--mu);font-weight:400}
+.tog{display:inline-flex;border:1px solid var(--bd);border-radius:99px;padding:3px;margin-bottom:26px;background:var(--sf)}
+.tog button{border:0;background:none;color:var(--mu);padding:8px 18px;border-radius:99px;cursor:pointer;font-size:14px}
+.tog button.on{background:var(--ac);color:#06130a;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:22px}
+.plan.pop{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.tag{font-size:11px;background:var(--ac);color:#06130a;padding:2px 8px;border-radius:99px;font-weight:700;float:right}
+.price{font-size:36px;font-weight:800;margin:8px 0}.price small{font-size:14px;color:var(--mu);font-weight:400}
+.plan ul{list-style:none;padding:0;margin:14px 0 20px;color:var(--mu);font-size:14px}
+.plan li{padding:4px 0}.plan li:before{content:"✓ ";color:var(--ac);font-weight:700}
+.plan .btn{width:100%;text-align:center}
+.feat h3{margin:6px 0;font-size:17px}.feat p{margin:0;color:var(--mu);font-size:14px}.feat .i{font-size:26px}
+details{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--mu);margin:10px 0 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.on{display:flex}.modal{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:26px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:15px}
+.msg{margin-top:12px;font-size:14px;color:var(--ac)}.err{color:#e5484d}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}
+.wrap{overflow-x:auto}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 5vw;border-top:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NPC<b>raft</b> Hosting</div>
+<nav><a href="#plans">Plans</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#admin" id="adminLink" hidden>Admin</a>
+<a class="btn" href="#plans">Get a Server</a></nav>
+</header>
+
+<section class="hero">
+<h1>Minecraft hosting that <span>never lags</span></h1>
+<p>Launch your server in under 60 seconds. NVMe storage, DDoS protection, one-click modpacks and 24/7 support.</p>
+<a class="btn" href="#plans">View Plans</a> <a class="btn o" href="#features">See Features</a>
+<div class="stats"><div>99.99%<small>Uptime</small></div><div>&lt;60s<small>Setup time</small></div><div>12<small>Global locations</small></div><div>50k+<small>Players hosted</small></div></div>
+</section>
+
+<section id="plans">
+<h2>Choose your plan</h2><p class="sub">Every plan includes DDoS protection, free subdomain and instant setup.</p>
+<div class="tog"><button id="bm" class="on">Monthly</button><button id="by">Yearly · discounted</button></div>
+<div class="tog" id="ft" style="display:none;flex-wrap:wrap;margin-left:8px"></div>
+<datalist id="types"><option value="Minecraft"><option value="Modded Minecraft"><option value="Bedrock"><option value="VPS"><option value="Discord Bot"><option value="Web Hosting"></datalist>
+<div class="grid" id="plans-grid"></div>
+</section>
+
+<section id="features">
+<h2>Everything you need</h2><p class="sub">Built by players, for players.</p>
+<div class="grid">
+<div class="card feat"><div class="i">⚡</div><h3>NVMe + high-clock CPU</h3><p>Fast chunk loading and smooth ticks even with big player counts.</p></div>
+<div class="card feat"><div class="i">🧩</div><h3>One-click modpacks</h3><p>Paper, Fabric, Forge, NeoForge, Purpur, Bedrock and 1000+ modpacks.</p></div>
+<div class="card feat"><div class="i">🛡️</div><h3>DDoS protection</h3><p>Always-on network filtering keeps your world online.</p></div>
+<div class="card feat"><div class="i">💾</div><h3>Automatic backups</h3><p>Daily snapshots with one-click restore.</p></div>
+<div class="card feat"><div class="i">🖥️</div><h3>Easy control panel</h3><p>Console, file manager, plugins, players and scheduling in one place.</p></div>
+<div class="card feat"><div class="i">💬</div><h3>24/7 support</h3><p>Real humans on Discord and tickets, any time.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2><p class="sub">Quick answers.</p>
+<details><summary>How fast is setup?</summary><p>Servers are deployed automatically right after your order, usually within a minute.</p></details>
+<details><summary>Can I switch plans later?</summary><p>Yes, upgrade or downgrade any time from your panel.</p></details>
+<details><summary>Do you support mods and plugins?</summary><p>Yes. Java, Bedrock, plugins and mods are all supported.</p></details>
+<details><summary>Is there a refund policy?</summary><p>All plans have a 3-day money-back guarantee.</p></details>
+</section>
+
+<section id="admin" hidden>
+<h2>Admin Panel</h2><p class="sub"><a href="#plans" style="color:var(--ac)">← Back to site</a> · <a href="#" id="lo" style="color:var(--ac)">Log out</a></p>
+<div id="deny" class="card" hidden><b>Admin login</b><label>Email</label><input id="ae" type="email" autocomplete="username"><label>Password</label><input id="ap" type="password" autocomplete="current-password"><div class="msg err" id="am"></div><button class="btn" id="al" style="margin-top:12px">Sign in</button></div>
+<div id="adm" hidden>
+<h3>Manage plans</h3><div id="pl" class="card" style="margin-bottom:18px"></div>
+<div class="grid" style="margin-bottom:18px"><div class="card"><small>Total orders</small><div class="price" id="s1">0</div></div><div class="card"><small>Monthly recurring revenue</small><div class="price" id="s2">$0</div></div><div class="card"><small>Most popular plan</small><div class="price" id="s3">-</div></div></div>
+<div class="card wrap"><table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Plan</th><th>Billing</th><th>Software</th><th>Region</th><th>Payment</th><th>Txn ID</th></tr></thead><tbody id="orders"><tr><td colspan="9">Loading…</td></tr></tbody></table></div>
+</div>
+</section>
+
+<footer>© 2026 NPCraft Hosting · Not affiliated with Mojang or Microsoft.</footer>
+
+<div class="ov" id="ov"><div class="modal">
+<h2 id="mt">Order</h2>
+<label>Your name</label><input id="n" maxlength="60">
+<label>Email</label><input id="e" type="email" maxlength="100">
+<label>Server software</label><select id="sw"><option>Paper</option><option>Vanilla</option><option>Fabric</option><option>Forge</option><option>NeoForge</option><option>Bedrock</option></select>
+<label>Region</label><select id="rg"><option>Mumbai</option><option>Singapore</option><option>Frankfurt</option><option>New York</option><option>Los Angeles</option></select>
+<label>Payment method</label><select id="pm"></select>
+<div class="card" id="pi" style="margin-top:12px;font-size:14px"></div>
+<label>Transaction / reference ID (after paying)</label><input id="tx" maxlength="60" placeholder="e.g. 0AB12CD or UTR number">
+<input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div class="msg" id="mm"></div>
+<div style="margin-top:18px;display:flex;gap:10px"><button class="btn" id="go">Place order</button><button class="btn o" id="cl">Cancel</button></div>
+</div></div>
+
+<script>
+const DEF=[
+{n:"Starter",ram:"2 GB",m:4,s:"10 slots",f:["2 GB RAM","10 player slots","20 GB NVMe","Daily backups"]},
+{n:"Builder",ram:"4 GB",m:8,s:"30 slots",f:["4 GB RAM","30 player slots","40 GB NVMe","Modpack installer"]},
+{n:"Survival",ram:"8 GB",m:15,s:"60 slots",pop:1,f:["8 GB RAM","60 player slots","80 GB NVMe","Priority support","Free subdomain"]},
+{n:"Network",ram:"16 GB",m:28,s:"150 slots",f:["16 GB RAM","150 player slots","160 GB NVMe","Dedicated IP","Proxy / BungeeCord ready"]}
+];
+let PLANS=DEF,yearly=false,pick=null,db=null,allP=[],ftype="All";
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RATE={USD:1,INR:88,NPR:140}; /* edit to current exchange rates */
+let lastTry=0;const OK_SW=["Paper","Vanilla","Fabric","Forge","NeoForge","Bedrock"],OK_RG=["Mumbai","Singapore","Frankfurt","New York","Los Angeles"];
+/* EDIT: replace the placeholder numbers, IDs, bank details and links below with your real ones */
+const PAY={
+esewa:{g:"Nepal",l:"eSewa",c:"NPR",d:"Send to eSewa ID 98XXXXXXXX (NPCraft Hosting). Put your email in the remarks."},
+khalti:{g:"Nepal",l:"Khalti",c:"NPR",d:"Send to Khalti ID 98XXXXXXXX (NPCraft Hosting)."},
+imepay:{g:"Nepal",l:"IME Pay",c:"NPR",d:"Send to IME Pay number 98XXXXXXXX (NPCraft Hosting)."},
+fonepay:{g:"Nepal",l:"Fonepay QR (any bank app)",c:"NPR",d:"Scan our Fonepay QR from any mobile banking app. Merchant code: XXXXXX."},
+cips:{g:"Nepal",l:"ConnectIPS / Bank transfer",c:"NPR",d:"Bank: YOUR BANK, A/C name: NPCraft Hosting, A/C no: XXXXXXXXXX."},
+upi:{g:"India",l:"UPI (GPay, PhonePe, Paytm, BHIM)",c:"INR",d:"Pay to UPI ID yourname@bank from any UPI app.",upi:"yourname@bank"},
+razorpay:{g:"India",l:"Cards, Netbanking, Wallets (Razorpay)",c:"INR",d:"Open the secure Razorpay link, pay, then paste the payment ID below.",u:""},
+paytm:{g:"India",l:"Paytm Wallet",c:"INR",d:"Send to Paytm number 98XXXXXXXX (NPCraft Hosting)."},
+imps:{g:"India",l:"NEFT / IMPS / RTGS",c:"INR",d:"Bank: YOUR BANK, A/C name: NPCraft Hosting, A/C no: XXXXXXXXXX, IFSC: XXXX0000000."}
+};
+function amt(){const p=PAY[$("pm").value];return (+price(pick)*(yearly?12:1)*RATE[p.c]).toFixed(2)}
+function updatePay(){
+ const p=PAY[$("pm").value],b=$("pi");b.textContent="";
+ const a=document.createElement("b");a.textContent="Total due ("+(yearly?"12 months":"1 month")+"): "+p.c+" "+amt();
+ const d=document.createElement("div");d.style.marginTop="6px";d.textContent=p.d;
+ b.append(a,d);
+ const h=p.u||(p.upi?"upi://pay?pa="+encodeURIComponent(p.upi)+"&pn=NPCraft&am="+amt()+"&cu=INR":"");
+ if(h&&(h.startsWith("https://")||h.startsWith("upi://"))){const l=document.createElement("a");l.href=h;l.target="_blank";l.rel="noopener noreferrer";l.className="btn";l.style.marginTop="10px";l.textContent=p.upi?"Open UPI app":"Open payment link";b.appendChild(l)}
+}
+function initPay(){
+ const pm=$("pm");
+ ["Nepal","India"].forEach(g=>{const og=document.createElement("optgroup");og.label=g+(g==="Nepal"?" (NPR)":" (INR)");
+  Object.keys(PAY).filter(k=>PAY[k].g===g).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=PAY[k].l;og.appendChild(o)});pm.appendChild(og)});
+ pm.onchange=updatePay;
+}
+const $=id=>document.getElementById(id);
+const disc=p=>p.d==null?20:Math.min(90,Math.max(0,Number(p.d)||0));
+const price=p=>{const m=Number(p.m)||0;return yearly?(m*(1-disc(p)/100)).toFixed(2):m.toFixed(2)};
+function render(){
+ const g=$("plans-grid");g.textContent="";
+ const ts=["All"].concat(Array.from(new Set(PLANS.map(p=>p.t||"Minecraft"))));
+ if(!ts.includes(ftype))ftype="All";
+ const ft=$("ft");ft.textContent="";ft.style.display=ts.length>2?"inline-flex":"none";
+ ts.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.className=t===ftype?"on":"";b.onclick=()=>{ftype=t;render()};ft.appendChild(b)});
+ PLANS.forEach((p,i)=>{if(ftype!=="All"&&(p.t||"Minecraft")!==ftype)return;
+  const d=document.createElement("div");d.className="card plan"+(p.pop?" pop":"");
+  d.innerHTML=(p.pop?'<span class="tag">'+E(p.b||"POPULAR")+'</span>':"")+"<h3>"+E(p.n)+'</h3><div class="price">$'+price(p)+"<small>/mo</small></div><div>"+E(p.s)+"</div><ul>"+p.f.map(x=>"<li>"+E(x)+"</li>").join("")+'</ul><button class="btn" data-i="'+i+'">Order '+E(p.n)+"</button>";
+  g.appendChild(d);
+ });
+ g.querySelectorAll("button").forEach(b=>b.onclick=()=>openM(+b.dataset.i));
+}
+$("bm").onclick=()=>{yearly=false;$("bm").className="on";$("by").className="";render()};
+$("by").onclick=()=>{yearly=true;$("by").className="on";$("bm").className="";render()};
+function openM(i){pick=PLANS[i];$("mt").textContent="Order "+pick.n+" ($"+price(pick)+"/mo)";$("mm").textContent="";$("mm").className="msg";$("tx").value="";updatePay();$("ov").classList.add("on")}
+$("cl").onclick=()=>$("ov").classList.remove("on");
+$("go").onclick=async()=>{
+ const n=$("n").value.trim(),e=$("e").value.trim(),m=$("mm");
+ if(!/^[\p{L}\p{N} .'-]{2,60}$/u.test(n)||e.length>100||!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(e)){m.className="msg err";m.textContent="Enter a valid name and email.";return}
+ const gw=["esewa","khalti"].includes($("pm").value);const tx=gw?"ONLINE":$("tx").value.trim();
+ if(!/^[A-Za-z0-9_\/-]{4,40}$/.test(tx)){m.className="msg err";m.textContent="Enter the transaction ID from your payment (letters, numbers, - _ / only).";return}
+ if(!OK_SW.includes($("sw").value)||!OK_RG.includes($("rg").value)||!PAY[$("pm").value]){m.className="msg err";m.textContent="Invalid selection.";return}
+ if($("hp").value||Date.now()-lastTry<30000){m.className="msg err";m.textContent="Please wait a moment and try again.";return}
+ lastTry=Date.now();
+ if(!db){m.className="msg err";m.textContent="Orders are unavailable right now. Please try again later.";return}
+ try{
+  await db.doc("orders/new").set({name:n,email:e.toLowerCase(),plan:pick.n,billing:yearly?"Yearly":"Monthly",price:price(pick),software:$("sw").value,region:$("rg").value,method:PAY[$("pm").value].l,cur:PAY[$("pm").value].c,amt:amt(),txn:tx,status:"Pending verification",ts:Date.now()});
+  m.className="msg";m.textContent="Order received! Your server activates as soon as we verify your payment.";
+ }catch(x){m.className="msg err";m.textContent="Could not save your order. Please try again."}
+};
+function onPlans(s){
+ allP=s.docs.map(d=>{const x=d.data();return Object.assign({},x,{id:x.id||d.id})}).filter(x=>typeof x.n==="string"&&Array.isArray(x.f)).sort((a,b)=>(a.o||0)-(b.o||0));
+ PLANS=allP.length?allP.filter(x=>x.on!==false):DEF;
+ render();
+ const a=document.activeElement;
+ if(isAdmin&&!(a&&$("pl").contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)))renderAdm();
+}
+function editor(p){
+ const c=document.createElement("div");c.className="card";
+ const f=(lbl,el)=>{const l=document.createElement("label");l.textContent=lbl;c.append(l,el);return el};
+ const inp=(v,t)=>{const i=document.createElement("input");i.type=t||"text";i.value=v;return i};
+ const n=f("Name",inp(p.n)),m=f("Price (USD / month)",inp(p.m,"number")),s=f("Slots label",inp(p.s||"")),o=f("Order",inp(p.o||0,"number")),ty=f("Plan type (any: Minecraft, VPS, Discord Bot...)",inp(p.t||"Minecraft")),dc=f("Yearly discount %",inp(disc(p),"number")),bd=f("Badge text (shown if popular)",inp(p.b||"POPULAR"));
+ ty.setAttribute("list","types");
+ const t=document.createElement("textarea");t.rows=5;t.value=p.f.join("\n");t.style.cssText="width:100%;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit";
+ f("Features (one per line)",t);
+ const ck=(lbl,v)=>{const l=document.createElement("label");const i=document.createElement("input");i.type="checkbox";i.checked=v;i.style.cssText="width:auto;margin-right:8px";l.append(i,lbl);c.appendChild(l);return i};
+ const on=ck("Visible on site",p.on!==false),pop=ck("Mark as popular",!!p.pop);
+ const msg=document.createElement("div");msg.className="msg";
+ const sv=document.createElement("button");sv.className="btn";sv.textContent="Save";sv.style.margin="12px 8px 0 0";
+ sv.onclick=async()=>{
+  const nm=n.value.trim(),pr=parseFloat(m.value),fe=t.value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,10);
+  if(nm.length<2||nm.length>30||!(pr>=0&&pr<=10000)||s.value.length>30||!fe.length||fe.some(x=>x.length>60)){msg.className="msg err";msg.textContent="Check fields: name 2-30 chars, price 0-10000, 1-10 features (max 60 chars each).";return}
+  try{await db.doc("plans/"+p.id).set({id:p.id,n:nm,m:Math.round(pr*100)/100,s:s.value.trim(),f:fe,o:parseInt(o.value)||0,t:ty.value.trim().slice(0,24)||"Minecraft",d:Math.min(90,Math.max(0,parseFloat(dc.value)||0)),b:bd.value.trim().slice(0,16)||"POPULAR",on:on.checked,pop:pop.checked});msg.className="msg";msg.textContent="Saved ✓"}catch(e){msg.className="msg err";msg.textContent="Could not save."}
+ };
+ const dl=document.createElement("button");dl.className="btn o";dl.textContent="Delete";dl.style.marginTop="12px";
+ dl.onclick=async()=>{
+  if(dl.dataset.s!=="1"){dl.dataset.s="1";dl.textContent="Click again to confirm";return}
+  try{await db.doc("plans/"+p.id).delete()}catch(e){msg.className="msg err";msg.textContent="Could not delete."}
+ };
+ c.append(sv,dl,msg);return c;
+}
+function renderAdm(){
+ const box=$("pl");box.textContent="";
+ if(!db||!isAdmin)return;
+ if(!allP.length){
+  const p=document.createElement("p");p.textContent="No plans are stored yet, so the site shows the default plans. Import them to start editing.";
+  const b=document.createElement("button");b.className="btn";b.textContent="Import default plans";
+  b.onclick=async()=>{b.disabled=true;for(let i=0;i<DEF.length;i++){const x=DEF[i],id="p"+i+Date.now().toString(36);try{await db.doc("plans/"+id).set({id:id,n:x.n,m:x.m,s:x.s,f:x.f,o:i,on:true,pop:!!x.pop})}catch(e){}}};
+  box.append(p,b);return;
+ }
+ const g=document.createElement("div");g.className="grid";
+ allP.forEach(p=>g.appendChild(editor(p)));
+ const add=document.createElement("button");add.className="btn o";add.textContent="+ Add new plan";add.style.marginTop="16px";
+ add.onclick=async()=>{const id="p"+Date.now().toString(36);try{await db.doc("plans/"+id).set({id:id,n:"New plan",m:10,s:"20 slots",f:["Feature one"],o:allP.length+1,on:false,pop:false})}catch(e){}};
+ box.append(g,add);
+}
+function showOrders(snap){
+ const tb=$("orders");tb.textContent="";
+ const rows=snap.docs.map(d=>d.data()).sort((a,b)=>b.ts-a.ts);
+ $("s1").textContent=rows.length;
+ const exp=r=>{const p=allP.concat(DEF).find(x=>x.n===r.plan);return p?(+p.m||0)*(r.billing==="Yearly"?1-disc(p)/100:1):0};
+ $("s2").textContent="$"+rows.reduce((a,r)=>a+exp(r),0).toFixed(2);
+ const cnt={};rows.forEach(r=>cnt[r.plan]=(cnt[r.plan]||0)+1);
+ const dup={};rows.forEach(r=>dup[r.txn]=(dup[r.txn]||0)+1);
+ $("s3").textContent=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||"-";
+ if(!rows.length){tb.innerHTML='<tr><td colspan="9">No orders yet.</td></tr>';return}
+ rows.forEach(r=>{const tr=document.createElement("tr");
+  const rate=RATE[r.cur],due=exp(r)*(r.billing==="Yearly"?12:1)*(rate||0);
+  let flag="";if(!rate||Math.abs((+r.amt||0)-due)>due*0.02+1)flag+=" ⚠ amount mismatch";
+  if(r.txn&&dup[r.txn]>1)flag+=" ⚠ duplicate txn";
+  [new Date(r.ts).toLocaleDateString(),r.name,r.email,r.plan,r.billing+" $"+exp(r).toFixed(2),r.software,r.region,(r.method||"-")+" "+(r.cur||"")+" "+(r.amt||"")+flag,r.txn||"-"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
+  tb.appendChild(tr)});
+}
+let isAdmin=false,checked=false;
+function route(){
+ const a=location.hash==="#admin";
+ document.querySelectorAll("section").forEach(s=>{if(s.id!=="admin")s.hidden=a});
+ $("admin").hidden=!a;
+ $("deny").hidden=!(a&&checked&&!isAdmin);
+ $("adm").hidden=!(a&&isAdmin);
+ if(a)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+render();initPay();route();
+const api=async(p,o={})=>{const r=await fetch("/api"+p,{method:o.method||"GET",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Requested-With":"fetch"},body:o.body?JSON.stringify(o.body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("HTTP "+r.status));return j};
+const reload={};
+db={
+ doc:p=>{const s=p.split("/"),c=s[0],id=s[1];return{
+  set:async d=>{if(c==="orders"){const r=await api("/orders",{method:"POST",body:d});if(d.method==="eSewa"||d.method==="Khalti")await startPay(r.id,d.method);return r}
+   await api("/admin/"+c+"/"+id,{method:"PUT",body:d});if(reload[c])reload[c]()},
+  delete:async()=>{await api("/admin/"+c+"/"+id,{method:"DELETE"});if(reload[c])reload[c]()}}},
+ collection:c=>({onSnapshot:(cb,er)=>{const ld=async()=>{try{const rows=await api(c==="plans"?(isAdmin?"/plans/all":"/plans"):"/admin/orders");cb({docs:rows.map(x=>({id:x.id,data:()=>x}))})}catch(e){if(er)er(e)}};reload[c]=ld;ld()}})
+};
+async function startPay(id,m){
+ const r=await api("/pay/"+m.toLowerCase()+"/start",{method:"POST",body:{orderId:id}});
+ if(r.url){location.href=r.url;return}
+ const f=document.createElement("form");f.method="POST";f.action=r.action;
+ Object.keys(r.fields).forEach(k=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=r.fields[k];f.appendChild(i)});
+ document.body.appendChild(f);f.submit();
+}
+$("al").onclick=async()=>{try{await api("/login",{method:"POST",body:{email:$("ae").value,password:$("ap").value}});location.reload()}catch(e){$("am").textContent="Invalid login."}};
+$("lo").onclick=async e=>{e.preventDefault();try{await api("/logout",{method:"POST"})}catch(x){}location.hash="";location.reload()};
+(async()=>{
+ try{isAdmin=!!(await api("/me")).admin}catch(x){}
+ if(isAdmin)$("adminLink").hidden=false;
+ db.collection("plans").onSnapshot(onPlans,()=>{});
+ if(isAdmin){renderAdm();db.collection("orders").onSnapshot(showOrders,()=>{})}
+ checked=true;route();
+ const q=new URLSearchParams(location.search).get("paid");
+ if(q!==null){const d=document.createElement("div");d.className="card";d.style.cssText="margin:16px 5vw;text-align:center";d.textContent=q==="1"?"Payment received. Your server will be activated shortly.":"Payment was not completed. You can try again.";document.body.prepend(d)}
+})();
+</script>
+</body>
+</html>
